@@ -86,7 +86,7 @@ All jumps are relative jumps. For example, JMP 0 (0xf010 or 0b1111 0000 0001 000
 There are six conditional relative jump instructions. The 2nd, 3rd, and 4th bits determine whether A should be less than, equal to, or greater than zero for the jump to be performed. The input value is always read, but is discarded if the condition does not match.
 
 ### Example
-This script writes 1 to the right output five times, then attempt to read from the right input:
+This script writes 1 to the right output five times, then attempts to read from the right input:
 
     MOV 5 A     # 0004 0005
     MOV 1 RIGHT # 002b
