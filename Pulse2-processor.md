@@ -97,7 +97,7 @@ This script writes 1 to the right output five times, then attempt to read from t
 To advance the write requests manually, place a state 15 cell on the lowest wire on the right IO port.
 
 ## Other units
-A few other devices can use the same IO ports that the processors do. No extra instructions are required to support them.
+A few other devices can use the same IO ports that the processors do. No extra instructions are required to support them. The IO standard allows parts to passively check whether a read or write is waiting, although the processor itself ignores these signals.
 
 ### RAM
 [[img/ram.png]]
