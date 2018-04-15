@@ -1,4 +1,4 @@
-The Pulse2 processor is a very small and basic processor unit, with a bounding box of only 298*248. On its own, it is not very powerful, but it can be tiled to create much more advanced logic.
+The Pulse2 processor is a very small and basic processor unit, with a bounding box of only 298*248. On its own, it is not very powerful, but it can be tiled to create much more advanced logic. To start the processor, place a state 15 cell on the 2-cell wide area near the upper left.
 
 ## Architecture
 
@@ -37,6 +37,7 @@ The processor has 64 16-bit words  of instruction memory, which wrap around when
 
 Opcode - (ignored) - R1 - R2
 
+Each word of instruction memory is represented as a column in the lookup table, with the least significant bit at the top. A positive bit is indicated by a single yellow (state 14) cell at the bottom of the two-cell gap. Instructions are executed from left to right.
 
 ### Opcodes
 
@@ -82,16 +83,34 @@ Modes 1100 and 1101 were originally meant to correspond to TIS-100's ANY and LAS
 
 All jumps are relative jumps. For example, JMP 0 (0xf010 or 0b1111 0000 0001 0000) will put the processor in an infinite loop. If a jump uses an immediate value, then the jump is relative to the value, not the instruction itself. This means that JMP -1 would be an infinite loop if it used immediate addressing (0xf000 ffff) but would jump to the last instruction if it used the -1 constant (0xf030). The value for a relative jump can also be provided by a register or IO.
 
-There are seven conditional jump instructions, one of which (0x8, "jump never") is essentially a no-op. The 2nd, 3rd, and 4th bits determine whether A should be less than, equal to, or greater than zero for the jump to be performed. The input value is always read, but is discarded if the condition does not match.
+There are six conditional relative jump instructions. The 2nd, 3rd, and 4th bits determine whether A should be less than, equal to, or greater than zero for the jump to be performed. The input value is always read, but is discarded if the condition does not match.
 
 ### Example
-This script writes 1 to the right output five times:
+This script writes 1 to the right output five times, then attempt to read from the right input:
 
     MOV 5 A     # 0004 0005
     MOV 1 RIGHT # 002b
-    ADD 1       # 4020
-    JGZ -5      # 9000 fffb
+    SUB 1       # 5020
+    JGZ -3      # 9000 fffd
+    MOV RIGHT 0 # 00b1
+
+To advance the write requests manually, place a state 15 cell on the lowest wire on the right IO port.
 
 ## Other units
 A few other devices can use the same IO ports that the processors do. No extra instructions are required to support them.
-### RAM stick
+
+### RAM
+[[img/ram.png]]
+
+The RAM node can store 16 bit values with 7 address bits, giving 128 words of memory. In order to communicate over a single port, it has an address mode and a data mode. To save space, the data is saved in timed loops. Read and write operations are synchronized to internal clocks to ensure data is completely read and written.
+
+|Action              |Behavior                                       |
+|--------------------|-----------------------------------------------|
+|Write (address mode)|Set current address, switch to data mode       |
+|Write (data mode)   |Write to selected value, switch to address mode|
+|Read                |Return selected value, switch to address mode  |
+
+### Decimal display
+[[img/decimaldisplay.png]]
+
+The decimal display node displays unsigned 16-bit integers. It uses the [[double-dabble|https://en.wikipedia.org/wiki/Double_dabble]] algorithm to convert incoming binary numbers to BCD, then sends the BCD digits into some lookup tables for display. Since the algorithm expects numbers in big-endian, but the processor uses little-endian numbers, the numbers are copied to a temporary shift register to be reversed. The IO ports used are modified to access the other port's write buffer without actually performing a write operation.  
