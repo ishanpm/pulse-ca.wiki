@@ -32,12 +32,12 @@ This component creates a 6-tick stream of pulses, capped at the beginning with a
 
 ## Stream-to-pair and Pair-to-stream
 
-The stream-to-pair converter converts a signal into a pair of lines, corresponding to the presence and absence of signals. It expects a stream of a fixed length, usually a power of two. It consists of two parts, a clock that turns on for a fixed length, and a pair of AND-NOT gates that compare the clock against the input.
+The stream-to-pair converter converts a signal into a pair of lines, corresponding to the presence and absence of pulses. It expects a stream of a fixed length, usually a power of two. It consists of two parts, a clock that turns on for a set duration, and a pair of AND-NOT gates that compare the clock against the input.
 
-The pair-to-stream converter takes two lines and outputs only the top line, with an extra pulse added to the beginning. It can accept a signal of any length.
+The pair-to-stream converter takes two lines and outputs only the top line, with an extra pulse added to the beginning to make a valid pulse stream. It can accept a signal of any length.
 
 ## Shift register
 
-This shift register holds a one or zero. When it is written to, it will output its previous value. It is designed to be easily integrated into 6-tick logic. However, attempting to toggle them directly using a gate pulse will break them.
+This shift register holds a one or zero. When it is written to, it will output its previous value. It is designed to be easily integrated into 6-tick logic. However, attempting to toggle them directly using a gate pulse will break them, so they can only be written to by their input lines.
 
 This alternate design for the shift register cannot handle 6-tick logic, but can be safely toggled directly, making it a good candidate for bi-directional shift registers or for connecting to accumulators.
