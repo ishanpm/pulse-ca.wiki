@@ -2,7 +2,7 @@ The Pulse2 processor is a very small and basic processor unit, with a bounding b
 
 ## Architecture
 
-![processor_labeled](../img/processor_labeled.png)
+[[img/processor_labeled.png]]
 
 ### Instruction ROM
 The ROM is the simplest part of the processor. It consists of the ROM itself and an instruction pointer accumulator. The first six bits of an incoming signal are added to the accumulator, and the resulting value is sent. A switch at the lower left controls whether the value is sent to the data bus or the instruction decoder.
