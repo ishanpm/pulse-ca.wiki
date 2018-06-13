@@ -16,7 +16,7 @@ An XOR crossover that supports 6-tick logic is also possible.
 
 ## Demultiplexer
 
-This component uses AND and NAND outputs to select the path of a bus.
+This component uses AND and ANT outputs to select the path of a bus.
 
 ## Lookup table
 
