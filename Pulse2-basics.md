@@ -12,4 +12,4 @@ This simple pattern shows each type of cell:
 
 Unlike typical electronic circuits, which take some inputs and then output a function of those inputs (for example, AND or NOT), Pulse2 logic more closely resembles the switching of train tracks. Pulses flow into gates, causing them to activate, and then another pulse leaves the gate. Larger designs usually have a single "spark" that activates each component in a definite sequence, with pairs of green and red lines diverting it to a specific destination.
 
-[[This|Components]] page contains pictures and explanations of some components used in Pulse2 designs.
+[[This|Components]] page contains explanations of some components used in Pulse2 designs.
