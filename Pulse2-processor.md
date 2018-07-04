@@ -75,23 +75,25 @@ Each word of instruction memory is represented as a column in the lookup table, 
 
 Attempting to write to IMM or any of the constant modes will discard the value with no side effects.
 
+The numbers -1, 0, and 1 can be expressed either as a constant mode or using immediate addressing. To disambiguate the two in assembly code, and to mark which instructions take up two words, all numbers encoded with immediate addressing will be written in parenthesis.
+
 IO ports block on read and write, waiting until the adjacent node does the opposite. If both nodes attempt to read or write, they will deadlock.
 
 Modes 1100 and 1101 were originally meant to correspond to TIS-100's ANY and LAST, but this behavior has not been implemented.
 
 ### Jumps
 
-All jumps are relative jumps. For example, JMP 0 (0xf010 or 0b1111 0000 0001 0000) will put the processor in an infinite loop. If a jump uses an immediate value, then the jump is relative to the value, not the instruction itself. This means that JMP -1 would be an infinite loop if it used immediate addressing (0xf000 ffff) but would jump to the last instruction if it used the -1 constant (0xf030). The value for a relative jump can also be provided by a register or IO.
+All jumps are relative jumps. For example, `JMP 0` (0xf010 or 0b1111 0000 0001 0000) will put the processor in an infinite loop. If a jump uses an immediate value, then the jump is relative to the value, not the instruction itself. This means that JMP -1 would be an infinite loop if it used immediate addressing (`JMP (-1)`, 0xf000 ffff) but would jump to the last instruction if it used the -1 constant (`JMP -1`, 0xf030). The value for a relative jump can also be provided by a register or IO.
 
 There are six conditional relative jump instructions. The 2nd, 3rd, and 4th bits determine whether A should be less than, equal to, or greater than zero for the jump to be performed. The input value is always read, but is discarded if the condition does not match.
 
 ### Example
 This script writes 1 to the right output five times, then attempts to read from the right input:
 
-    MOV 5 A     # 0004 0005
+    MOV (5) A   # 0004 0005
     MOV 1 RIGHT # 002b
     SUB 1       # 5020
-    JGZ -3      # 9000 fffd
+    JGZ (-3)    # 9000 fffd
     MOV RIGHT 0 # 00b1
 
 To advance the write requests manually, place a state 15 cell on the lowest wire on the right IO port.
